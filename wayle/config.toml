@@ -1,0 +1,207 @@
+# Wayle shell config — translated from ~/.config/waybar/config
+# Built-in modules replace their Waybar counterparts where possible;
+# the few custom modules keep the scripts from ~/.config/waybar/scripts.
+
+[general]
+font-sans = "AtkynsonMono Nerd Font"
+font-mono = "AtkynsonMono Nerd Font Mono"
+
+[styling]
+scale = 1.0
+rounding = "sm"
+theme-provider = "wayle"
+
+[styling.palette]
+bg = "#000000"
+surface = "#141420"
+elevated = "#1c1c2c"
+fg = "#ffffff"
+fg-muted = "#aeaeae"
+primary = "#fa9d5f"   # old #clock colour
+red = "#f53c3c"
+yellow = "#ffbe61"
+green = "#26A65B"
+blue = "#7645AD"      # old calendar-highlight purple
+
+[bar]
+location = "top"
+layer = "bottom"        # old config: "layer": "bottom"
+exclusive = false       # old bar did not reserve layout space
+scale = 0.9
+padding = 0.1
+padding-ends = 0.2
+module-gap = 0.2
+bg = "transparent"
+background-opacity = 100
+border-location = "none"
+rounding = "none"
+button-variant = "basic"
+button-icon-size = 0.9
+button-label-size = 0.9
+button-label-padding = 0.6
+button-rounding = "sm"
+button-border-location = "none"
+button-group-background = "#000000"   # old .modules-left/.modules-right pill
+button-group-opacity = 85
+button-group-rounding = "full"
+button-group-padding = 0.1
+button-group-module-gap = 0.2
+dropdown-opacity = 95
+dropdown-shadow = true
+
+[[bar.layout]]
+monitor = "*"
+left = [{ name = "status-left", modules = [
+  "dashboard",          # custom/logo (powermenu)
+  "clock",
+  "storage",            # disk
+  "ram",                # memory
+  "cpu",                # cpu + temperature (folded in)
+  "custom-powerdraw",
+  "window-title",       # hyprland/window
+] }]
+center = ["hyprland-workspaces"]
+right = [
+  # Keep systray as its own bar item: Wayle 0.7.1 hides its parent when the
+  # tray is empty, which would otherwise hide the whole status-right group.
+  "systray",
+  { name = "status-right", modules = [
+    "custom-clipboard",
+    "brightness",         # backlight
+    "idle-inhibit",
+    "custom-colorpicker",
+    "keyboard-input",     # hyprland/language
+    "bluetooth",
+    "volume",             # pulseaudio
+    "network",
+    "battery",
+  ] },
+]
+
+# ----------------------------------------------------------------- left
+
+[modules.dashboard]
+left-click = "dropdown:dashboard"
+
+[modules.clock]
+format = "%H:%M:%S"
+icon-show = false
+label-color = "#fa9d5f"
+button-bg-color = "transparent"
+left-click = "dropdown:calendar"
+
+[modules.storage]
+mount-point = "/"
+format = "{{ percent }}%"
+poll-interval-ms = 30000
+
+[modules.ram]
+format = "{{ percent }}%"
+poll-interval-ms = 1000
+
+# k10temp exposes "Tctl"; critical colour replaces Waybar's temperature.critical
+[modules.cpu]
+format = "{{ percent }}% {{ temp_c }}C"
+temp-sensor = "Tctl"
+poll-interval-ms = 1000
+left-click = "kitty btop"
+
+[[modules.cpu.thresholds]]
+above = 80
+label-color = "status-error"
+icon-color = "status-error"
+
+[modules.window-title]
+format = "( {{ app }} )"
+icon-show = false
+label-max-length = 30
+
+# --------------------------------------------------------------- center
+
+[modules.hyprland-workspaces]
+display-mode = "label"
+numbering = "absolute"
+active-indicator = "underline"
+monitor-specific = false   # old "all-outputs": true
+label-size = 0.8
+
+# ---------------------------------------------------------------- right
+
+[modules.systray]
+icon-scale = 0.9
+item-gap = 0.5
+
+[modules.brightness]
+format = "{{ percent }}%"
+scroll-up = "brightnessctl s +10%"
+scroll-down = "brightnessctl s -10%"
+
+[modules.idle-inhibit]
+label-show = false
+
+[modules.keyboard-input]
+format = "{{ alias }}"
+icon-show = false
+
+[modules.keyboard-input.layout-alias-map]
+us = "US"
+ru = "RU"
+
+[modules.bluetooth]
+label-show = false
+
+[modules.volume]
+format = "{{ percent }}%"
+right-click = "pavucontrol"
+
+[modules.network]
+label-show = false       # icon only, as in the old config
+
+[modules.battery]
+format = "{{ percent }}%"
+
+[[modules.battery.thresholds]]
+below = 20
+label-color = "status-warning"
+icon-color = "status-warning"
+
+[[modules.battery.thresholds]]
+below = 10
+label-color = "status-error"
+icon-color = "status-error"
+
+# --------------------------------------------------------------- custom
+
+[[modules.custom]]
+id = "powerdraw"
+command = "~/.config/waybar/scripts/powerdraw.sh"
+mode = "poll"
+interval-ms = 1000
+hide-if-empty = true
+icon-show = false
+
+[[modules.custom]]
+id = "colorpicker"
+command = "~/.config/waybar/scripts/colorpicker.sh -j"
+mode = "poll"
+interval-ms = 0
+icon-show = false
+left-click = "sleep 1 && ~/.config/waybar/scripts/colorpicker.sh"
+on-action = "~/.config/waybar/scripts/colorpicker.sh -j"
+
+# cliphist is not installed here; this keeps the icon/button until it is.
+[[modules.custom]]
+id = "clipboard"
+format = "󰅳"
+icon-show = false
+label-color = "fg-default"
+
+# ------------------------------------------------------------- wallpaper
+
+[wallpaper]
+engine-enabled = true
+
+[[wallpaper.monitors]]
+name = "eDP-1"
+wallpaper = "/home/kanta/Pictures/wallpaper/wallpaper.jpg"
+fit-mode = "fit"

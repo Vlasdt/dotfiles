@@ -1,0 +1,5 @@
+# Local secrets / environment overrides (Wayle supports .*.env in config dir)
+.*.env
+.env
+*.key
+*.pem

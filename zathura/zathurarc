@@ -1,0 +1,5 @@
+#set recolor true
+#set recolor-lightcolor "rgba(0,0,0,0)"      # фон прозрачный
+#set recolor-darkcolor "rgba(255,255,255,1)" # текст белый
+#set recolor-keephue true                     # сохранять оттенки (опционально)
+#set default-bg "rgba(0,0,0,0)"              # фон документа прозрачный

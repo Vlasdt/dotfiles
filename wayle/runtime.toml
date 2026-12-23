@@ -1,0 +1,33 @@
+[bar]
+exclusive = true
+button-bg-opacity = 0
+
+[[bar.layout]]
+monitor = "*"
+show = true
+left = [
+    "dashboard",
+    { name = "s0:left:1tatus-left", modules = [
+    "clock",
+    "storage",
+    "ram",
+    "cpu",
+    "custom-powerdraw",
+] },
+    "cava",
+]
+center = ["hyprland-workspaces"]
+right = [
+    "systray",
+    { name = "status-right", modules = [
+    "brightness",
+    "keyboard-input",
+    "bluetooth",
+    "volume",
+    "network",
+    "battery",
+] },
+]
+
+[modules.cava]
+waves = 50
