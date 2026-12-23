@@ -14,19 +14,13 @@ Hyprland / Wayle / Kitty / Zathura configuration.
 
 ## Install
 
+One command on a fresh system (requires `git` and `curl`):
+
 ```sh
-git clone https://github.com/Vlasdt/dotfiles.git
-cd dotfiles
-ln -s "$PWD/hypr" ~/.config/hypr
-ln -s "$PWD/wayle" ~/.config/wayle
-ln -s "$PWD/kitty" ~/.config/kitty
-ln -s "$PWD/zathura" ~/.config/zathura
-mkdir -p ~/.config/waybar/scripts
-ln -s "$PWD/waybar/scripts/powerdraw.sh" ~/.config/waybar/scripts/powerdraw.sh
-ln -s "$PWD/waybar/scripts/colorpicker.sh" ~/.config/waybar/scripts/colorpicker.sh
+curl -fsSL https://raw.githubusercontent.com/Vlasdt/dotfiles/main/install.sh | bash
 ```
 
-Replace any existing directories with symlinks first (`mv ~/.config/hypr ~/.config/hypr.bak`, etc.).
+It clones the repo into `~/.local/share/dotfiles`, backs up any existing configs to `*.bak.<timestamp>`, and symlinks them into `~/.config`. Re-running updates the clone and keeps links intact. To clone to a different location, set `DOTFILES_DIR=/path/to/dir`.
 
 ## Notes
 
